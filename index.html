@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Re-Animator - Terror Cinematográfico</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Creepster&family=Nosifer&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0a0a 50%, #2a0a0a 100%);
+            color: #fff;
+            overflow-x: hidden;
+            min-height: 100vh;
+            transition: background 0.15s ease;
+        }
+
+        .fog {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(0, 255, 0, 0.1) 0%, transparent 30%),
+                radial-gradient(circle at 80% 20%, rgba(139, 0, 0, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 40% 40%, rgba(255, 255, 255, 0.06) 0%, transparent 50%);
+            animation: fogMove 20s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes fogMove {
+            0%, 100% { 
+                transform: translateX(0) scale(1);
+                opacity: 0.3;
+            }
+            25% { 
+                transform: translateX(20px) scale(1.1);
+                opacity: 0.5;
+            }
+            50% { 
+                transform: translateX(-10px) scale(0.9);
+                opacity: 0.4;
+            }
+            75% { 
+                transform: translateX(15px) scale(1.05);
+                opacity: 0.6;
+            }
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .title {
+            font-family: 'Nosifer', cursive;
+            font-size: 4rem;
+            color: #00FF00;
+            text-shadow: 
+                0 0 10px #00FF00,
+                0 0 20px #00FF00,
+                0 0 30px #00FF00,
+                0 0 40px #32CD32,
+                2px 2px 0px #8B0000;
+            margin-bottom: 10px;
+            animation: reanimatorGlow 3s ease-in-out infinite alternate;
+            cursor: pointer;
+        }
+
+        @keyframes reanimatorGlow {
+            from {
+                text-shadow: 
+                    0 0 10px #00FF00,
+                    0 0 20px #00FF00,
+                    0 0 30px #00FF00,
+                    0 0 40px #32CD32,
+                    2px 2px 0px #8B0000;
+            }
+            to {
+                text-shadow: 
+                    0 0 20px #00FF00,
+                    0 0 30px #00FF00,
+                    0 0 40px #00FF00,
+                    0 0 50px #32CD32,
+                    0 0 60px #8B0000,
+                    4px 4px 0px #FF0000;
+            }
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: #90EE90;
+            font-style: italic;
+        }
+
+        .movie-poster {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .laboratory-scene {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 20px;
+            min-height: 120px;
+            position: relative;
+        }
+
+        .syringe-icon {
+            font-size: 6rem;
+            animation: syringeInject 5s ease-in-out infinite;
+            filter: drop-shadow(0 0 20px rgba(0, 255, 0, 0.6));
+            color: #32CD32;
+        }
+
+        .beaker-icon {
+            font-size: 5rem;
+            animation: chemicalBubble 4s ease-in-out infinite;
+            color: #00FF00;
+        }
+
+        .zombie-icon {
+            font-size: 6rem;
+            animation: zombieRise 8s ease-in-out infinite;
+            color: #90EE90;
+        }
+
+        .beaker-icon:nth-child(1) {
+            animation-delay: 0s;
+        }
+
+        .beaker-icon:nth-child(4) {
+            animation-delay: 2s;
+        }
+
+        @keyframes syringeInject {
+            0%, 100% { 
+                transform: rotate(0deg) scale(1);
+                filter: drop-shadow(0 0 20px rgba(0, 255, 0, 0.6));
+            }
+            25% { 
+                transform: rotate(-10deg) scale(1.1);
+                filter: drop-shadow(0 0 30px rgba(50, 205, 50, 0.8));
+            }
+            50% { 
+                transform: rotate(5deg) scale(1.05);
+                filter: drop-shadow(0 0 25px rgba(0, 255, 0, 0.7));
+            }
+            75% { 
+                transform: rotate(-5deg) scale(1.15);
+                filter: drop-shadow(0 0 35px rgba(139, 0, 0, 0.6));
+            }
+        }
+
+        @keyframes chemicalBubble {
+            0%, 100% {
+                transform: scale(1);
+                color: #00FF00;
+                filter: drop-shadow(0 0 15px #00FF00);
+            }
+            25% {
+                transform: scale(1.1);
+                color: #32CD32;
+                filter: drop-shadow(0 0 20px #32CD32);
+            }
+            50% {
+                transform: scale(1.05);
+                color: #90EE90;
+                filter: drop-shadow(0 0 18px #90EE90);
+            }
+            75% {
+                transform: scale(1.2);
+                color: #ADFF2F;
+                filter: drop-shadow(0 0 25px #ADFF2F);
+            }
+        }
+
+        @keyframes zombieRise {
+            0%, 100% { 
+                transform: translateY(0) scale(1);
+                opacity: 0.9;
+            }
+            25% { 
+                transform: translateY(-10px) scale(1.05);
+                opacity: 1;
+            }
+            50% { 
+                transform: translateY(-5px) scale(1.02);
+                opacity: 0.95;
+            }
+            75% { 
+                transform: translateY(-15px) scale(1.1);
+                opacity: 1;
+                filter: drop-shadow(0 0 30px rgba(0, 255, 0, 0.8));
+            }
+        }
+
+        .warning-text {
+            font-family: 'Creepster', cursive;
+            font-size: 1.2rem;
+            color: #00FF00;
+            margin-top: 15px;
+            animation: scienceWarning 6s ease-in-out infinite;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        @keyframes scienceWarning {
+            0%, 100% {
+                opacity: 0.7;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.03);
+                color: #8B0000;
+                text-shadow: 0 0 15px #8B0000;
+            }
+        }
+
+        @keyframes reagentPulse {
+            0%, 100% {
+                border-color: #00FF00;
+                box-shadow: 0 0 15px rgba(0, 255, 0, 0.4);
+            }
+            50% {
+                border-color: #32CD32;
+                box-shadow: 0 0 30px rgba(50, 205, 50, 0.7);
+            }
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+
+        .info-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid #444;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: left;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            border-color: #00FF00;
+            box-shadow: 
+                0 10px 30px rgba(0, 255, 0, 0.3),
+                0 0 20px rgba(0, 255, 0, 0.2);
+        }
+
+        .info-card h3 {
+            color: #00FF00;
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-card p {
+            color: #ccc;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .info-card ul {
+            color: #ccc;
+            line-height: 1.6;
+            margin-left: 20px;
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .synopsis {
+            background: rgba(0, 255, 0, 0.1);
+            border: 2px solid #00FF00;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .synopsis h3 {
+            color: #00FF00;
+            margin-bottom: 20px;
+            font-size: 1.8rem;
+        }
+
+        .synopsis p {
+            color: #ccc;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .gordon-note {
+            background: rgba(255, 215, 0, 0.15);
+            border: 2px solid #DAA520;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .gordon-note h4 {
+            color: #FFD700;
+            margin-bottom: 10px;
+        }
+
+        .gordon-note p {
+            color: #ccc;
+        }
+
+        .lovecraft-note {
+            background: rgba(75, 0, 130, 0.2);
+            border: 2px solid #4B0082;
+            border-radius: 10px;
+            padding: 15px;
+            margin-top: 15px;
+        }
+
+        .lovecraft-note h4 {
+            color: #9370DB;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .lovecraft-note p {
+            color: #ccc;
+            font-size: 0.9rem;
+        }
+
+        .curiosities {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px dashed #666;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            color: #ccc;
+            margin-bottom: 30px;
+        }
+
+        .curiosities h4 {
+            color: #00FF00;
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+        }
+
+        .footer {
+            text-align: center;
+            color: #adacac;
+            font-size: 0.95rem;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .stars {
+            color: #00FF00;
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 768px) {
+            .title {
+                font-size: 2.5rem;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .info-card {
+                padding: 20px;
+            }
+
+            .laboratory-scene {
+                flex-wrap: wrap;
+                gap: 15px;
+                min-height: auto;
+            }
+
+            .syringe-icon {
+                font-size: 4.5rem;
+            }
+
+            .beaker-icon {
+                font-size: 4rem;
+            }
+
+            .zombie-icon {
+                font-size: 4.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="fog"></div>
+    
+    <div class="container">
+        <header class="header">
+            <h1 class="title">RE-ANIMATOR</h1>
+            <p class="subtitle">Re-Animador (1985)</p>
+        </header>
+
+        <div class="movie-poster">
+            <div class="laboratory-scene">
+                <span class="beaker-icon">🧪</span>
+                <span class="syringe-icon">💉</span>
+                <span class="zombie-icon">🧟</span>
+                <span class="beaker-icon">⚗️</span>
+            </div>
+            <div class="warning-text">"Death is just the beginning"</div>
+        </div>
+
+        <div class="synopsis">
+            <h3>🎬 Sinopsis</h3>
+            <p>
+                Herbert West es un brillante pero obsesivo estudiante de medicina que está convencido de haber desarrollado un suero capaz de devolver la vida a los muertos. Cuando llega a la Universidad de Miskatonic, se convierte en el compañero de cuarto de Dan Cain, quien pronto se ve arrastrado a los grotescos experimentos de West. Los intentos de reanimación se salen de control cuando los muertos regresan como zombis violentos y sedientos de sangre, desatando el caos en la morgue universitaria y poniendo en peligro a todos los que los rodean.
+            </p>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>📽️ Información Técnica</h3>
+                <p><strong>Director:</strong> Stuart Gordon</p>
+                <p><strong>Año:</strong> 1985</p>
+                <p><strong>Duración:</strong> 104 minutos</p>
+                <p><strong>Género:</strong> Terror/Comedia negra/Ciencia ficción</p>
+                <div class="rating">
+                    <strong>Calificación:</strong>
+                    <span class="stars">★★★★☆</span>
+                    <span>7.2/10 IMDb</span>
+                </div>
+                <div class="gordon-note">
+                    <h4>🎬 Debut de Stuart Gordon</h4>
+                    <p>Esta fue la primera película dirigida por Stuart Gordon, fundador del teatro Organic en Chicago</p>
+                </div>
+            </div>
+
+            <div class="info-card">
+                <h3>🎭 Reparto Principal</h3>
+                <ul>
+                    <li><strong>Jeffrey Combs</strong> - Herbert West</li>
+                    <li><strong>Bruce Abbott</strong> - Dan Cain</li>
+                    <li><strong>Barbara Crampton</strong> - Megan Halsey</li>
+                    <li><strong>David Gale</strong> - Dr. Carl Hill</li>
+                    <li><strong>Robert Sampson</strong> - Dean Alan Halsey</li>
+                    <li><strong>Gerry Black</strong> - Mace</li>
+                </ul>
+                <div class="lovecraft-note">
+                    <h4>📚 Basada en H.P. Lovecraft</h4>
+                    <p>Adaptación de la historia "Herbert West–Reanimator" del maestro del horror cósmico H.P. Lovecraft</p>
+                </div>
+            </div>
+
+            <div class="info-card full-width">
+                <h3>🔍 Cult Classic del Body Horror</h3>
+                <p>
+                    "Re-Animator" se convirtió en un clásico instantáneo del cine de culto, combinando horror visceral con humor negro y referencias lovecraftianas. Stuart Gordon logró crear una obra que es simultáneamente grotesca y divertida, estableciendo un tono único que influenció décadas de comedias de terror posteriores. La película se distingue por sus efectos prácticos extremos y su exploración de temas científicos y éticos.
+                </p>
+                <p>
+                    <strong>Legado cultural:</strong> Jeffrey Combs se convirtió en un ícono del terror independiente, y la película generó secuelas y adaptaciones teatrales. Es considerada una de las mejores adaptaciones de Lovecraft y un ejemplo perfecto del cine de exploitation de los 80s.
+                </p>
+            </div>
+        </div>
+
+        <div class="curiosities">
+            <h4>🎃 Datos Curiosos</h4>
+            <p>
+                • Jeffrey Combs basó su interpretación de Herbert West en el actor Crispin Glover<br>
+                • La famosa escena de la cabeza decapitada requirió meses de preparación y efectos especiales<br>
+                • El suero verde fluorescente se hizo con tintura alimentaria y agua tónica<br>
+                • Barbara Crampton tuvo que actuar desnuda con una cabeza mecánica durante horas<br>
+                • La película fue censurada en muchos países por su contenido gráfico extremo<br>
+                • Stuart Gordon originalmente la concibió como una serie de televisión de 6 episodios<br>
+                • El presupuesto fue de solo $900,000 pero recaudó más de $2 millones<br>
+                • Dos secuelas: "Bride of Re-Animator" (1990) y "Beyond Re-Animator" (2003)
+            </p>
+        </div>
+
+        <footer class="footer">
+            <p>🎃 Halloween <script>document.write(new Date().getFullYear())</script>. Biblioteca y área académica. 🎃</p>
+            <p>La ciencia puede ir demasiado lejos... especialmente en el sótano 🧪💉</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            document.querySelector('.title').addEventListener('click', () => {
+                const title = document.querySelector('.title');
+                title.style.animation = 'none';
+                setTimeout(() => {
+                    title.style.animation = 'reanimatorGlow 3s ease-in-out infinite alternate';
+                }, 100);
+            });
+
+            document.querySelectorAll('.info-card').forEach(card => {
+                card.addEventListener('touchstart', () => {
+                    card.style.transform = 'translateY(-3px) scale(1.01)';
+                    card.style.borderColor = '#00FF00';
+                });
+                
+                card.addEventListener('touchend', () => {
+                    setTimeout(() => {
+                        card.style.transform = 'translateY(0) scale(1)';
+                        card.style.borderColor = '#444';
+                    }, 150);
+                });
+            });
+
+            const syringeIcon = document.querySelector('.syringe-icon');
+            setInterval(() => {
+                if (Math.random() > 0.88) {
+                    syringeIcon.style.transform = 'rotate(-30deg) scale(1.3)';
+                    syringeIcon.style.filter = 'drop-shadow(0 0 40px rgba(50, 205, 50, 1))';
+                    setTimeout(() => {
+                        syringeIcon.style.transform = 'rotate(0deg) scale(1)';
+                        syringeIcon.style.filter = 'drop-shadow(0 0 20px rgba(0, 255, 0, 0.6))';
+                    }, 800);
+                }
+            }, 4500);
+
+            const beakers = document.querySelectorAll('.beaker-icon');
+            beakers.forEach((beaker, index) => {
+                setInterval(() => {
+                    if (Math.random() > 0.85) {
+                        beaker.style.transform = 'scale(1.4)';
+                        beaker.style.color = '#ADFF2F';
+                        beaker.style.filter = 'drop-shadow(0 0 25px #ADFF2F)';
+                        setTimeout(() => {
+                            beaker.style.transform = 'scale(1)';
+                            beaker.style.color = '#00FF00';
+                            beaker.style.filter = 'drop-shadow(0 0 15px #00FF00)';
+                        }, 600);
+                    }
+                }, 3500 + (index * 1800));
+            });
+
+            const zombieIcon = document.querySelector('.zombie-icon');
+            setInterval(() => {
+                if (Math.random() > 0.9) {
+                    zombieIcon.style.transform = 'translateY(-25px) scale(1.2)';
+                    zombieIcon.style.filter = 'drop-shadow(0 0 35px rgba(0, 255, 0, 1))';
+                    zombieIcon.style.color = '#32CD32';
+                    setTimeout(() => {
+                        zombieIcon.style.transform = 'translateY(0) scale(1)';
+                        zombieIcon.style.filter = 'none';
+                        zombieIcon.style.color = '#90EE90';
+                    }, 1000);
+                }
+            }, 6000);
+
+            setInterval(() => {
+                if (Math.random() > 0.92) {
+                    const body = document.body;
+                    body.style.background = 'linear-gradient(135deg, #0a2a0a 0%, #1a3a1a 50%, #0a1a0a 100%)';
+                    setTimeout(() => {
+                        body.style.background = 'linear-gradient(135deg, #0a0a0a 0%, #1a0a0a 50%, #2a0a0a 100%)';
+                    }, 800);
+                }
+            }, 7000);
+
+            const warningText = document.querySelector('.warning-text');
+            setInterval(() => {
+                if (Math.random() > 0.9) {
+                    warningText.style.fontSize = '1.4rem';
+                    warningText.style.color = '#8B0000';
+                    warningText.style.textShadow = '0 0 20px #8B0000';
+                    setTimeout(() => {
+                        warningText.style.fontSize = '1.2rem';
+                        warningText.style.color = '#00FF00';
+                        warningText.style.textShadow = 'none';
+                    }, 700);
+                }
+            }, 8000);
+
+            syringeIcon.addEventListener('mouseenter', () => {
+                beakers.forEach((beaker, index) => {
+                    beaker.style.transform = 'scale(1.3)';
+                    beaker.style.color = '#ADFF2F';
+                    beaker.style.filter = 'drop-shadow(0 0 20px #ADFF2F)';
+                });
+                zombieIcon.style.transform = 'translateY(-15px) scale(1.1)';
+                zombieIcon.style.color = '#32CD32';
+                document.body.style.background = 'linear-gradient(135deg, #0a1a0a 0%, #1a2a1a 50%, #0a0a0a 100%)';
+            });
+
+            syringeIcon.addEventListener('mouseleave', () => {
+                beakers.forEach((beaker, index) => {
+                    beaker.style.transform = 'scale(1)';
+                    beaker.style.color = '#00FF00';
+                    beaker.style.filter = 'drop-shadow(0 0 15px #00FF00)';
+                });
+                zombieIcon.style.transform = 'translateY(0) scale(1)';
+                zombieIcon.style.color = '#90EE90';
+                document.body.style.background = 'linear-gradient(135deg, #0a0a0a 0%, #1a0a0a 50%, #2a0a0a 100%)';
+            });
+
+            setInterval(() => {
+                if (Math.random() > 0.95) {
+                    zombieIcon.style.opacity = '0.3';
+                    setTimeout(() => {
+                        zombieIcon.style.opacity = '1';
+                        zombieIcon.style.transform = 'translateY(-20px) scale(1.2)';
+                        zombieIcon.style.filter = 'drop-shadow(0 0 30px rgba(0, 255, 0, 1))';
+                        setTimeout(() => {
+                            zombieIcon.style.transform = 'translateY(0) scale(1)';
+                            zombieIcon.style.filter = 'none';
+                        }, 1000);
+                    }, 500);
+                }
+            }, 12000);
+
+            setInterval(() => {
+                if (Math.random() > 0.96) {
+                    document.body.style.filter = 'brightness(2) saturate(2)';
+                    document.body.style.background = 'linear-gradient(135deg, #2a5a2a 0%, #3a6a3a 50%, #1a3a1a 100%)';
+                    setTimeout(() => {
+                        document.body.style.filter = 'none';
+                        document.body.style.background = 'linear-gradient(135deg, #0a0a0a 0%, #1a0a0a 50%, #2a0a0a 100%)';
+                    }, 300);
+                }
+            }, 15000);
+        });
+    </script>
+</body>
+</html>
